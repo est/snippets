@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>观影群星谱 · 我的私人长卷</title>
+  <meta name="description" content="一个可增量扩展的观影名人堂：分层人物、真实遮挡、剪影点击、悬停提层。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%230b1120%27/%3E%3Cpath d=%27M32 8l6.6 16.4L55 31l-16.4 6.6L32 54l-6.6-16.4L9 31l16.4-6.6z%27 fill=%27%23dfa63b%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <div class="eyebrow"><span class="rule"></span>MY PRIVATE SCREENING ROOM · 2026<span class="rule"></span></div>
+      <h1>观影<span class="accent">群星</span>谱</h1>
+      <p class="lede">每看一部，就往这条长卷里添一个人。位置、前后、遮挡都交给数据；你只管按下“再添一位”。</p>
+    </header>
+
+    <section class="console" aria-label="长卷控制台">
+      <div class="progress">
+        <div class="counter"><strong id="count">3</strong><span id="total">/ 9 位</span></div>
+        <div class="pips" id="pips" aria-hidden="true"></div>
+        <p class="hint">悬停让 TA 走到最前 · 点击翻开观影档案 · 键盘 Tab / Enter 同样可用</p>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="add" type="button">＋ 再添一位</button>
+        <button class="btn" id="fill" type="button">一键铺满</button>
+        <button class="btn btn-ghost" id="reset" type="button">重置</button>
+      </div>
+    </section>
+
+    <section class="wall" aria-label="观影群星长卷">
+      <div class="bulbs" aria-hidden="true"></div>
+
+      <div class="viewport" id="viewport">
+        <svg id="stage" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="已入卷的影视角色">
+          <defs id="stage-defs">
+            <linearGradient id="beamGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f6e3b7" stop-opacity="0.6"></stop>
+              <stop offset="100%" stop-color="#f6e3b7" stop-opacity="0"></stop>
+            </linearGradient>
+            <radialGradient id="floorGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#dfa63b" stop-opacity="0.16"></stop>
+              <stop offset="100%" stop-color="#dfa63b" stop-opacity="0"></stop>
+            </radialGradient>
+            <filter id="softBlur" x="-60%" y="-120%" width="220%" height="340%">
+              <feGaussianBlur stdDeviation="9"></feGaussianBlur>
+            </filter>
+          </defs>
+          <g id="deco" pointer-events="none"></g>
+          <g id="shadows" pointer-events="none"></g>
+          <g id="chars"></g>
+          <g id="badges" pointer-events="none"></g>
+        </svg>
+      </div>
+
+      <div class="wall-footer">
+        <p class="wall-caption">Hall of Fame · 横向拖动查看整条长卷 →</p>
+        <p class="wall-note" id="note" aria-live="polite">长卷已展开 · 已有 3 位主角入卷。</p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>DEMO · 增量长卷 / 分层遮挡 / 剪影点击</p>
+      <p>人物插画由 AI 生成，仅作技术演示 · 观影档案为虚构</p>
+    </footer>
+  </main>
+
+  <div class="tip" id="tip" aria-hidden="true"></div>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <aside class="ticket" id="ticket" role="dialog" aria-modal="true" aria-labelledby="t-name" hidden>
+    <header class="ticket-head">
+      <div class="ticket-kicker">观影档案 · Watch Record</div>
+      <h2 class="ticket-name" id="t-name">哪吒</h2>
+      <p class="ticket-role" id="t-role">魔丸转世 · 陈塘关小爷</p>
+      <button class="ticket-close" type="button" aria-label="关闭观影档案">×</button>
+    </header>
+
+    <div class="ticket-body">
+      <h3 class="work-title" id="t-work">《哪吒之魔童闹海》</h3>
+      <p class="work-sub" id="t-sub">2025 · 动画电影</p>
+
+      <div class="rating-row">
+        <div><span class="rating-num" id="t-rating">9.4</span><small> / 10</small></div>
+        <div class="rating-stars" id="t-stars" aria-hidden="true"></div>
+      </div>
+
+      <div class="meta-grid">
+        <div><span class="label">观看日期</span><span class="value" id="t-date">2025.02.02</span></div>
+        <div><span class="label">观看方式</span><span class="value" id="t-venue">院线 · IMAX</span></div>
+        <div><span class="label">作品类型</span><span class="value" id="t-kind">动画电影</span></div>
+        <div><span class="label">上映年份</span><span class="value" id="t-year">2025</span></div>
+      </div>
+
+      <blockquote class="memo" id="t-memo"></blockquote>
+      <div class="tags" id="t-tags"></div>
+    </div>
+
+    <footer class="ticket-foot">
+      <span id="t-no">NO.001</span>
+      <span class="ticket-mark" id="t-mark">吒</span>
+      <span>已收入长卷</span>
+    </footer>
+  </aside>
+
+  <script src="assets/chars.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
