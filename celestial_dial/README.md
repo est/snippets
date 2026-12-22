@@ -1,6 +1,11 @@
 # Celestial Dial — 地心说
 
+
+> This one began with a question: with no words and no numbers, can you still show that time is continuous, and how big it is? The sky seemed the only clock a stranger could read. It still has some labels. I haven't solved that. If it made you feel small, it worked.
+> 如果脱离语言、文字、数字，怎么去感受 时间 这一概念？如何提体会它的延续和宏大？思来想去，天空就是最好的答案。
 > 拖拽月亮一圈≈1月，拖拽太阳一圈≈1年，拖拽岁星一圈≈12年。右下角地心圆盘，联动鱼眼全屏子夜天幕。拨动年月日在地心视差里看行星绕出波浪套圈回退环。
+
+我基于上面的出发点，让AI one-shot 了一个控件。[评价还不错](https://www.v2ex.com/t/1235992)
 
 在线打开：`celestial_dial/index.html`（GitHub Pages 自动发布，零依赖单页，离线可开，无 Google Fonts）
 
